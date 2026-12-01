@@ -5,3 +5,4 @@
 - [Architecture decisions](architecture/decisions.md): index of ADRs and components; read first
 - [Work briefs](work/): delivery briefs, `YYYYMMDD-<slug>.md`
 - [Spikes](spikes/): approved bounded experiments
+- [Harness backlog](development/harness-backlog.md): proposed harness and factory fixes from deliveries

@@ -13,4 +13,5 @@ Swift/SwiftUI with ARKit and RealityKit; offline, no accounts or cloud; free App
 - [Decisions](docs/architecture/decisions.md): index of ADRs and components
 
 ## Optional
+- [Harness backlog](docs/development/harness-backlog.md): proposed harness and factory fixes
 - [AGENTS.md](AGENTS.md): rules for agents changing this repository

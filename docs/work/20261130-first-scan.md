@@ -11,7 +11,7 @@ The owner walks around the backyard holding the iPhone 16 Pro (D8) and sees the 
 - AC3: The reconstructed mesh is overlaid on the camera feed and grows while walking | evidence: screenshot or video of a backyard walk on the iPhone 16 Pro (D8)
 - AC4: Tracking state is shown as a readable label: Normal; Limited with reason (initialising, excessive motion, insufficient features, relocalising); Not available | evidence: `swift test` plus on-device screenshot
 - AC5: On a device without LiDAR, or the simulator, the app shows a clear "LiDAR required" message and does not crash | evidence: simulator screenshot
-- AC6: Unified logging records session start/stop, tracking-state transitions and mesh anchor update counts, with no images or coordinates | evidence: `log stream` excerpt
+- AC6: Unified logging records session start/stop, tracking-state transitions and mesh anchor update counts, with no images or coordinates | evidence: device `log collect` archive read with `log show`
 - AC7: `FormaKit` tests run on the Mac with `swift test` and cover tracking-label mapping | evidence: `swift test` output
 
 ## Contracts
@@ -72,4 +72,4 @@ Pause/resume, persistence, projects, point clouds, coverage estimation, view-mod
 - Worker: branch `factory/T2`, base 4e4fe44, head 2310c08 (one repair round); run without `worker.sh` because it needs `setsid`, absent on macOS
 
 ## Status
-delivering
+pr-open

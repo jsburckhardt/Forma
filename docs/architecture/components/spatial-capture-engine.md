@@ -19,8 +19,12 @@ Runs the LiDAR world-tracking session with scene depth and mesh reconstruction, 
 
 ## Invariants and errors
 - `start()` runs `ARWorldTrackingConfiguration` with `sceneReconstruction = .mesh`, `frameSemantics = [.sceneDepth]`, `worldAlignment = .gravity`; it is a no-op when unsupported or already running. `stop()` pauses the session and sets status to `.notAvailable`.
+- The capture screen starts the session automatically on appearance, so it opens to the live feed and mesh. Start/Stop then control the session; disappearing stops it.
+- The app disables the idle timer while running and restores it on stop or session failure, allowing hands-off walking scans without auto-lock.
+- Session failure logs only the public numeric error code and stops capture, restoring the Start button and `.notAvailable` status.
 - When `isSupported` is false (simulator, non-LiDAR iPhone) the UI shows "LiDAR required" and never creates `CaptureARView`.
 - ARKit delegate callbacks are `nonisolated`; only Sendable values (`TrackingStatus`, counts) cross to the main actor.
+- Tracking and mesh callbacks queued before Stop are ignored if capture is no longer running when they reach the main actor.
 - Limited reasons unknown to this build map to `.limited(.initializing)`.
 - Logging (`os.Logger`, subsystem `com.jsburckhardt.forma`, category `capture`): session start/stop; tracking transitions only on change, using the label; mesh anchor counts (added/updated since last log, total) at most once per second. Never images, transforms or coordinates.
 

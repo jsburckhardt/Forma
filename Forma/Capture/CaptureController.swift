@@ -1,6 +1,7 @@
 import ARKit
 import FormaKit
 import Observation
+import UIKit
 import os
 
 /// Owns the LiDAR capture session and the state the live view shows.
@@ -30,6 +31,7 @@ final class CaptureController: NSObject {
         configuration.worldAlignment = .gravity
         session.run(configuration)
         isRunning = true
+        UIApplication.shared.isIdleTimerDisabled = true
         logger.info("Session started")
     }
 
@@ -37,6 +39,7 @@ final class CaptureController: NSObject {
         guard isRunning else { return }
         session.pause()
         isRunning = false
+        UIApplication.shared.isIdleTimerDisabled = false
         logger.info("Session stopped")
         update(.notAvailable)
     }
@@ -48,6 +51,7 @@ final class CaptureController: NSObject {
     }
 
     private func recordMesh(added: Int, updated: Int, removed: Int) {
+        guard isRunning else { return }
         meshCounts.added += added
         meshCounts.updated += updated
         meshCounts.total += added - removed
@@ -70,7 +74,18 @@ private struct MeshCounts {
 extension CaptureController: ARSessionDelegate {
     nonisolated func session(_ session: ARSession, cameraDidChangeTrackingState camera: ARCamera) {
         let status = TrackingStatus(camera.trackingState)
-        Task { @MainActor in self.update(status) }
+        Task { @MainActor in
+            guard self.isRunning else { return }
+            self.update(status)
+        }
+    }
+
+    nonisolated func session(_ session: ARSession, didFailWithError error: any Error) {
+        let code = (error as NSError).code
+        Task { @MainActor in
+            self.logger.error("Session failed with error code: \(code, privacy: .public)")
+            self.stop()
+        }
     }
 
     nonisolated func session(_ session: ARSession, didAdd anchors: [ARAnchor]) {

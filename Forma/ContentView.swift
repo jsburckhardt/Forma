@@ -19,6 +19,8 @@ private struct CaptureScreen: View {
     var body: some View {
         CaptureARView(session: capture.session)
             .ignoresSafeArea()
+            .onAppear { capture.start() }
+            .onDisappear { capture.stop() }
             .overlay(alignment: .top) {
                 Text(capture.trackingStatus.label)
                     .font(.headline)

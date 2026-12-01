@@ -8,7 +8,7 @@ The owner walks around the backyard holding the iPhone 18 Pro and sees the envir
 ## Acceptance criteria
 - AC1: `Forma` (`com.jsburckhardt.forma`) builds and installs on the device with commands documented in `AGENTS.md` and `docs/getting-started.md` | evidence: build and install output
 - AC2: The app opens to the live camera feed with a Start/Stop control; Start runs world tracking with scene depth and mesh reconstruction, Stop pauses the session | evidence: on-device screenshot
-- AC3: The reconstructed mesh is overlaid on the camera feed and grows while walking | evidence: screenshot or video of a backyard walk on the iPhone 18 Pro
+- AC3: The reconstructed mesh is overlaid on the camera feed and grows while walking | evidence: screenshot or video of a backyard walk on the iPhone 16 Pro (D8)
 - AC4: Tracking state is shown as a readable label: Normal; Limited with reason (initialising, excessive motion, insufficient features, relocalising); Not available | evidence: `swift test` plus on-device screenshot
 - AC5: On a device without LiDAR, or the simulator, the app shows a clear "LiDAR required" message and does not crash | evidence: simulator screenshot
 - AC6: Unified logging records session start/stop, tracking-state transitions and mesh anchor update counts, with no images or coordinates | evidence: `log stream` excerpt
@@ -37,6 +37,7 @@ Pause/resume, persistence, projects, point clouds, coverage estimation, view-mod
 | D3 | App name `Forma`, bundle ID `com.jsburckhardt.forma` | Matches the repository | owner | - |
 | D4 | Deployment target iOS 26.0 | Owner asked for 27.0, but only Xcode 26 runs on this Intel Mac and it ships the iOS 26 SDK | owner | [ADR](../architecture/adr/20261201-xcode-26-ios-26-personal-team.md) |
 | D5 | Develop on the iPhone 16 Pro; run AC3 acceptance on the iPhone 18 Pro | Same LiDAR family; the 18 Pro is the owner's daily phone | owner | - |
+| D8 | Accept on the iPhone 16 Pro; defer iPhone 18 Pro deployment to #3 (supersedes D5 for acceptance) | Xcode 26.6 has no developer disk image for the iPhone 18 chip; Xcode 27 needs Apple silicon | owner | [ADR](../architecture/adr/20261201-iphone-16-pro-dev-and-acceptance-device.md) |
 | D7 | Start the capture session automatically when the capture screen appears | AC2 requires opening to the live camera feed | delegated | - |
 | D6 | Onboarding PR from `chore/soft-factory-v3`; Slice 1 on `feat/1-first-scan` with its own PR closing #1 | One purpose per PR | owner | - |
 

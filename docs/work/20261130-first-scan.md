@@ -6,10 +6,19 @@ Issue: #1
 The owner walks around the backyard holding the iPhone 18 Pro and sees the environment's geometry reconstructed continuously as a mesh over the live camera feed (PRD Slice 1).
 
 ## Acceptance criteria
-To be agreed after the Slice 0 feasibility spike.
+- AC1: `Forma` (`com.jsburckhardt.forma`) builds and installs on the device with commands documented in `AGENTS.md` and `docs/getting-started.md` | evidence: build and install output
+- AC2: The app opens to the live camera feed with a Start/Stop control; Start runs world tracking with scene depth and mesh reconstruction, Stop pauses the session | evidence: on-device screenshot
+- AC3: The reconstructed mesh is overlaid on the camera feed and grows while walking | evidence: screenshot or video of a backyard walk on the iPhone 18 Pro
+- AC4: Tracking state is shown as a readable label: Normal; Limited with reason (initialising, excessive motion, insufficient features, relocalising); Not available | evidence: `swift test` plus on-device screenshot
+- AC5: On a device without LiDAR, or the simulator, the app shows a clear "LiDAR required" message and does not crash | evidence: simulator screenshot
+- AC6: Unified logging records session start/stop, tracking-state transitions and mesh anchor update counts, with no images or coordinates | evidence: `log stream` excerpt
+- AC7: `FormaKit` tests run on the Mac with `swift test` and cover tracking-label mapping | evidence: `swift test` output
 
 ## Contracts
-To be agreed after the Slice 0 feasibility spike.
+- `FormaKit` is a local Swift package with no ARKit or UIKit dependency, so it builds and tests on macOS.
+- `FormaKit.TrackingStatus`: platform-neutral tracking state (`normal`, `limited(reason)`, `notAvailable`) with a user-facing label.
+- The app target owns ARKit/RealityKit integration and maps `ARCamera.TrackingState` to `TrackingStatus`.
+- Logging subsystem `com.jsburckhardt.forma`; categories per module.
 
 ## Constraints
 - Native Swift, SwiftUI, ARKit, RealityKit; no third-party dependencies.
@@ -18,7 +27,7 @@ To be agreed after the Slice 0 feasibility spike.
 - Free Apple Personal Team signing; no paid services; offline operation.
 
 ## Out of scope
-Persistence, projects, export and recording of observations (PRD Slices 2+).
+Pause/resume, persistence, projects, point clouds, coverage estimation, view-mode switching, recording of observations and export (PRD Slices 2+).
 
 ## Decisions
 | # | Decision | Rationale | Decided by | ADR |
@@ -27,12 +36,38 @@ Persistence, projects, export and recording of observations (PRD Slices 2+).
 | D2 | Committed Xcode app project plus a local Swift package `FormaKit` for engines | ARKit-independent engines are testable on the Mac with `swift test` | owner | ADR candidate |
 | D3 | App name `Forma`, bundle ID `com.jsburckhardt.forma` | Matches the repository | owner | - |
 | D4 | Deployment target iOS 26.0 | Owner asked for 27.0, but only Xcode 26 runs on this Intel Mac and it ships the iOS 26 SDK | owner | ADR candidate |
+| D5 | Develop on the iPhone 16 Pro; run AC3 acceptance on the iPhone 18 Pro | Same LiDAR family; the 18 Pro is the owner's daily phone | owner | - |
+| D6 | Onboarding PR from `chore/soft-factory-v3`; Slice 1 on `feat/1-first-scan` with its own PR closing #1 | One purpose per PR | owner | - |
 
 ## Open questions and spikes
-- Slice 0 feasibility: [docs/spikes/20261130-slice0-feasibility.md](../spikes/20261130-slice0-feasibility.md). Can Xcode 26.x install and run apps on an iOS 27 device?
+- Slice 0 feasibility: [docs/spikes/20261130-slice0-feasibility.md](../spikes/20261130-slice0-feasibility.md). Resolved: all exit conditions met.
 
 ## Tasks
-None
+### T1 Forma app and FormaKit build, test and install from documented commands
+- Tier: direct
+- ACs: AC1
+- Depends on: None
+- Contracts: provides `Forma.xcodeproj` app target and `FormaKit` package with test target
+- Write scope: `Forma/`, `Forma.xcodeproj/`, `FormaKit/`, `AGENTS.md`, `docs/getting-started.md`, `docs/architecture/adr/`, `docs/index.md`, `llms.txt`, `.gitignore`
+- Shared files: `docs/architecture/decisions.md` (union merge)
+- Resources: None
+- Checks: `xcodebuild` device build; `swift test --package-path FormaKit`
+- Docs: `docs/getting-started.md`; ADRs for toolchain and project structure
+- Status: pending
+- Worker: None
+
+### T2 Live LiDAR mesh overlay with readable tracking status
+- Tier: full
+- ACs: AC2, AC3, AC4, AC5, AC6, AC7
+- Depends on: T1
+- Contracts: provides `FormaKit.TrackingStatus`; consumes the T1 project layout
+- Write scope: `Forma/`, `FormaKit/Sources/`, `FormaKit/Tests/`, `docs/architecture/components/spatial-capture-engine.md`
+- Shared files: `docs/architecture/decisions.md` (union merge)
+- Resources: None
+- Checks: `swift test --package-path FormaKit`; `xcodebuild` device build; simulator build
+- Docs: `docs/architecture/components/spatial-capture-engine.md`
+- Status: pending
+- Worker: None
 
 ## Status
-aligning
+go

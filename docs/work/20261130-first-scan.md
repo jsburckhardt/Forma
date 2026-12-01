@@ -37,6 +37,7 @@ Pause/resume, persistence, projects, point clouds, coverage estimation, view-mod
 | D3 | App name `Forma`, bundle ID `com.jsburckhardt.forma` | Matches the repository | owner | - |
 | D4 | Deployment target iOS 26.0 | Owner asked for 27.0, but only Xcode 26 runs on this Intel Mac and it ships the iOS 26 SDK | owner | [ADR](../architecture/adr/20261201-xcode-26-ios-26-personal-team.md) |
 | D5 | Develop on the iPhone 16 Pro; run AC3 acceptance on the iPhone 18 Pro | Same LiDAR family; the 18 Pro is the owner's daily phone | owner | - |
+| D7 | Start the capture session automatically when the capture screen appears | AC2 requires opening to the live camera feed | delegated | - |
 | D6 | Onboarding PR from `chore/soft-factory-v3`; Slice 1 on `feat/1-first-scan` with its own PR closing #1 | One purpose per PR | owner | - |
 
 ## Open questions and spikes
@@ -66,8 +67,8 @@ Pause/resume, persistence, projects, point clouds, coverage estimation, view-mod
 - Resources: None
 - Checks: `swift test --package-path FormaKit`; `xcodebuild` device build; simulator build
 - Docs: `docs/architecture/components/spatial-capture-engine.md`
-- Status: pending
-- Worker: None
+- Status: integrated
+- Worker: branch `factory/T2`, base 4e4fe44, head 2310c08 (one repair round); run without `worker.sh` because it needs `setsid`, absent on macOS
 
 ## Status
 delivering

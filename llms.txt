@@ -5,6 +5,7 @@
 Swift/SwiftUI with ARKit and RealityKit; offline, no accounts or cloud; free Apple Personal Team deployment.
 
 ## Docs
+- [Getting started](docs/getting-started.md): toolchain, build, test and install
 - [Docs index](docs/index.md): map of the docs
 - [Product requirements](docs/product/prd-spatial-capture.md): Spatial Capture PRD and delivery slices
 

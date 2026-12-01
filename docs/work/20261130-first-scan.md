@@ -33,9 +33,9 @@ Pause/resume, persistence, projects, point clouds, coverage estimation, view-mod
 | # | Decision | Rationale | Decided by | ADR |
 |---|---|---|---|---|
 | D1 | Run Slice 0 as an approved spike before the Slice 1 delivery | Toolchain support for this Mac and device is unverified | owner | - |
-| D2 | Committed Xcode app project plus a local Swift package `FormaKit` for engines | ARKit-independent engines are testable on the Mac with `swift test` | owner | ADR candidate |
+| D2 | Committed Xcode app project plus a local Swift package `FormaKit` for engines | ARKit-independent engines are testable on the Mac with `swift test` | owner | [ADR](../architecture/adr/20261201-app-plus-formakit-package.md) |
 | D3 | App name `Forma`, bundle ID `com.jsburckhardt.forma` | Matches the repository | owner | - |
-| D4 | Deployment target iOS 26.0 | Owner asked for 27.0, but only Xcode 26 runs on this Intel Mac and it ships the iOS 26 SDK | owner | ADR candidate |
+| D4 | Deployment target iOS 26.0 | Owner asked for 27.0, but only Xcode 26 runs on this Intel Mac and it ships the iOS 26 SDK | owner | [ADR](../architecture/adr/20261201-xcode-26-ios-26-personal-team.md) |
 | D5 | Develop on the iPhone 16 Pro; run AC3 acceptance on the iPhone 18 Pro | Same LiDAR family; the 18 Pro is the owner's daily phone | owner | - |
 | D6 | Onboarding PR from `chore/soft-factory-v3`; Slice 1 on `feat/1-first-scan` with its own PR closing #1 | One purpose per PR | owner | - |
 
@@ -53,7 +53,7 @@ Pause/resume, persistence, projects, point clouds, coverage estimation, view-mod
 - Resources: None
 - Checks: `xcodebuild` device build; `swift test --package-path FormaKit`
 - Docs: `docs/getting-started.md`; ADRs for toolchain and project structure
-- Status: pending
+- Status: integrated
 - Worker: None
 
 ### T2 Live LiDAR mesh overlay with readable tracking status
@@ -70,4 +70,4 @@ Pause/resume, persistence, projects, point clouds, coverage estimation, view-mod
 - Worker: None
 
 ## Status
-go
+delivering

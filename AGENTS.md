@@ -20,5 +20,9 @@ the `factory-*` skills in `.github/skills/`. Vendored from jsburckhardt/toolio p
 - When a task changes build/test/lint commands, update `## Commands` in the same task.
 
 ## Commands
-None yet.
+- Test FormaKit on the Mac: `swift test --package-path FormaKit`
+- Build for device: `xcodebuild -project Forma.xcodeproj -scheme Forma -destination 'generic/platform=iOS' -derivedDataPath build -allowProvisioningUpdates build`
+- Build for simulator: `xcodebuild -project Forma.xcodeproj -scheme Forma -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build`
+- List devices: `xcrun devicectl list devices`
+- Install on device: `xcrun devicectl device install app --device <DEVICE_ID> build/Build/Products/Debug-iphoneos/Forma.app`
 <!-- soft-factory-v3:end -->

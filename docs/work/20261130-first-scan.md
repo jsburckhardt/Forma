@@ -3,7 +3,7 @@
 Issue: #1
 
 ## Goal
-The owner walks around the backyard holding the iPhone 18 Pro and sees the environment's geometry reconstructed continuously as a mesh over the live camera feed (PRD Slice 1).
+The owner walks around the backyard holding the iPhone 16 Pro (D8) and sees the environment's geometry reconstructed continuously as a mesh over the live camera feed (PRD Slice 1).
 
 ## Acceptance criteria
 - AC1: `Forma` (`com.jsburckhardt.forma`) builds and installs on the device with commands documented in `AGENTS.md` and `docs/getting-started.md` | evidence: build and install output
@@ -23,7 +23,7 @@ The owner walks around the backyard holding the iPhone 18 Pro and sees the envir
 ## Constraints
 - Native Swift, SwiftUI, ARKit, RealityKit; no third-party dependencies.
 - Built with Xcode 26.x on an Intel MacBookPro16,1 (macOS 26.7.1); Xcode 27 does not run on Intel Macs.
-- Deployment target iOS 26.0; target device iPhone 18 Pro running iOS 27.
+- Deployment target iOS 26.0; development and acceptance device iPhone 16 Pro on iOS 27.2.1 (D8). The iPhone 18 Pro is unreachable from Xcode 26.6 (#3).
 - Free Apple Personal Team signing; no paid services; offline operation.
 
 ## Out of scope

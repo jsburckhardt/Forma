@@ -32,7 +32,7 @@ final class CaptureController: NSObject {
         session.run(configuration)
         isRunning = true
         UIApplication.shared.isIdleTimerDisabled = true
-        logger.info("Session started")
+        logger.notice("Session started")
     }
 
     func stop() {
@@ -40,14 +40,14 @@ final class CaptureController: NSObject {
         session.pause()
         isRunning = false
         UIApplication.shared.isIdleTimerDisabled = false
-        logger.info("Session stopped")
+        logger.notice("Session stopped")
         update(.notAvailable)
     }
 
     private func update(_ status: TrackingStatus) {
         guard status != trackingStatus else { return }
         trackingStatus = status
-        logger.info("Tracking: \(status.label, privacy: .public)")
+        logger.notice("Tracking: \(status.label, privacy: .public)")
     }
 
     private func recordMesh(added: Int, updated: Int, removed: Int) {
@@ -57,7 +57,7 @@ final class CaptureController: NSObject {
         meshCounts.total += added - removed
         let now = ContinuousClock.now
         guard now - lastMeshLog >= .seconds(1) else { return }
-        logger.info("Mesh anchors added: \(self.meshCounts.added, privacy: .public) updated: \(self.meshCounts.updated, privacy: .public) total: \(self.meshCounts.total, privacy: .public)")
+        logger.notice("Mesh anchors added: \(self.meshCounts.added, privacy: .public) updated: \(self.meshCounts.updated, privacy: .public) total: \(self.meshCounts.total, privacy: .public)")
         meshCounts.added = 0
         meshCounts.updated = 0
         lastMeshLog = now

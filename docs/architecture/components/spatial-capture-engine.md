@@ -26,7 +26,7 @@ Runs the LiDAR world-tracking session with scene depth and mesh reconstruction, 
 - ARKit delegate callbacks are `nonisolated`; only Sendable values (`TrackingStatus`, counts) cross to the main actor.
 - Tracking and mesh callbacks queued before Stop are ignored if capture is no longer running when they reach the main actor.
 - Limited reasons unknown to this build map to `.limited(.initializing)`.
-- Logging (`os.Logger`, subsystem `com.jsburckhardt.forma`, category `capture`): session start/stop; tracking transitions only on change, using the label; mesh anchor counts (added/updated since last log, total) at most once per second. Never images, transforms or coordinates.
+- Logging (`os.Logger`, subsystem `com.jsburckhardt.forma`, category `capture`): session start/stop; tracking transitions only on change, using the label; mesh anchor counts (added/updated since last log, total) at most once per second. These diagnostics use notice level so they persist on device and can be exported locally; session failures use error level. Never images, transforms or coordinates.
 
 ## Configuration
 None.
@@ -36,7 +36,7 @@ ARKit, RealityKit, SwiftUI, os (app target); FormaKit has no platform framework 
 
 ## Tests
 - `swift test --package-path FormaKit`: `TrackingStatusTests` covers every label.
-- On device: live feed, mesh overlay, tracking label, Start/Stop and `log stream --predicate 'subsystem == "com.jsburckhardt.forma"'`.
+- On device: live feed, mesh overlay, tracking label and Start/Stop. Export persisted diagnostics with `sudo log collect --device-udid <UDID>`, then inspect them with `log show <archive> --predicate 'subsystem == "com.jsburckhardt.forma"'`. Mac `log stream` does not read device logs.
 - Simulator: "LiDAR required" screen.
 
 ## Decisions

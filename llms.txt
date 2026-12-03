@@ -1,0 +1,17 @@
+# Forma
+
+> Native iOS app that continuously captures LiDAR spatial reconstructions and exports portable, measurable datasets for agents.
+
+Swift/SwiftUI with ARKit and RealityKit; offline, no accounts or cloud; free Apple Personal Team deployment.
+
+## Docs
+- [Getting started](docs/getting-started.md): toolchain, build, test and install
+- [Docs index](docs/index.md): map of the docs
+- [Product requirements](docs/product/prd-spatial-capture.md): Spatial Capture PRD and delivery slices
+
+## Architecture
+- [Decisions](docs/architecture/decisions.md): index of ADRs and components
+
+## Optional
+- [Harness backlog](docs/development/harness-backlog.md): proposed harness and factory fixes
+- [AGENTS.md](AGENTS.md): rules for agents changing this repository
